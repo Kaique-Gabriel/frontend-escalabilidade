@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Escalabilidade</title>
+</head>
+<body>
+  <h1>Integração: frontend no Vercel + backend no Render</h1>
+  <button onclick="carregarMensagem()">Testar Integração</button>
+  <p id="mensagem"></p>
+
+  <script>
+    async function carregarMensagem() {
+      const res = await fetch("https://backend-api-escalabilidade.onrender.com");
+      const data = await res.json();
+      document.getElementById("mensagem").innerText = data.message;
+    }
+  </script>
+</body>
+</html>
